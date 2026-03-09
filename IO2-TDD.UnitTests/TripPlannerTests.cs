@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Net.Security;
 
 namespace IO2_TDD.UnitTests
@@ -57,6 +58,52 @@ namespace IO2_TDD.UnitTests
             double expectedCost = 20.0;
 
             Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+        }
+
+        [Fact]
+        public void CalculateTripCost_Distance50_ShouldBeEqual100()
+        {
+            int dist = 50;
+            double expectedCost = 100.0;
+
+            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+        }
+
+        [Fact]
+        public void CalculateTripCost_Distance100_ShouldBeEqual200()
+        {
+            int dist = 100;
+            double expectedCost = 200.0;
+
+            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+        }
+
+        [Fact]
+        public void CalculateTripCost_Distance10Limit10_ShouldBeEqual10()
+        {
+            int dist = 10;
+            double expectedCost = 10.0;
+            sut.SetLimit(expectedCost);
+
+            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+        }
+
+        [Fact]
+        public void CalculateTripCost_Distance50Limit10_ShouldBeEqual10()
+        {
+            int dist = 50;
+            double expectedCost = 10.0;
+            sut.SetLimit(expectedCost);
+
+            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+        }
+
+        [Fact]
+        public void SetLimit_NegativeLimit_ShouldThrowException()
+        {
+            double limit = -1.0;
+
+            Assert.Throws<ArgumentException>(() => sut.SetLimit(limit));
         }
     }
 }

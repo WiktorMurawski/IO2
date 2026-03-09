@@ -10,8 +10,7 @@
     {
         private HashSet<string> _cities = new HashSet<string>();
         private Dictionary<(string, string), int> _dists = new Dictionary<(string,string), int>();
-
-        public RoutePricing Pricing = new RoutePricing();
+        private RoutePricing _pricing = new RoutePricing();
 
         private void InitializeCities()
         {
@@ -43,9 +42,14 @@
         {
             if (distance < 0) throw new ArgumentException();
 
-            double cost = distance * Pricing.RatePerKm;
+            double cost = distance * _pricing.RatePerKm;
 
             return cost;
+        }
+
+        public void SetLimit(double limit)
+        {
+
         }
     }
 }
