@@ -51,51 +51,24 @@ namespace IO2_TDD.UnitTests
             Assert.Throws<ArgumentException>(() => sut.CalculateTripCost(dist));
         }
 
-        [Fact]
-        public void CalculateTripCost_Distance10_ShouldBeEqual20()
+        [Theory]
+        [InlineData(10, 20.0)]
+        [InlineData(50, 100.0)]
+        [InlineData(100, 200.0)]
+        public void CalculateTripCost_ValidDistance_ReturnsCorrectCost(int dist, double expected)
         {
-            int dist = 10;
-            double expectedCost = 20.0;
-
-            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+            Assert.Equal(sut.CalculateTripCost(dist), expected);
         }
 
-        [Fact]
-        public void CalculateTripCost_Distance50_ShouldBeEqual100()
+        [Theory]
+        [InlineData(10, 10.0, 10.0)]
+        [InlineData(50, 150.0, 100.0)]
+        [InlineData(100, 150.0, 150.0)]
+        public void CalculateTripCost_ValidDistanceWithLimit_ReturnsCorrectCost(int dist, double limit, double expected)
         {
-            int dist = 50;
-            double expectedCost = 100.0;
+            sut.SetLimit(limit);
 
-            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
-        }
-
-        [Fact]
-        public void CalculateTripCost_Distance100_ShouldBeEqual200()
-        {
-            int dist = 100;
-            double expectedCost = 200.0;
-
-            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
-        }
-
-        [Fact]
-        public void CalculateTripCost_Distance10Limit10_ShouldBeEqual10()
-        {
-            int dist = 10;
-            double expectedCost = 10.0;
-            sut.SetLimit(expectedCost);
-
-            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
-        }
-
-        [Fact]
-        public void CalculateTripCost_Distance50Limit10_ShouldBeEqual10()
-        {
-            int dist = 50;
-            double expectedCost = 10.0;
-            sut.SetLimit(expectedCost);
-
-            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+            Assert.Equal(sut.CalculateTripCost(dist), expected);
         }
 
         [Fact]
