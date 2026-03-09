@@ -4,7 +4,7 @@
     {
         public void SelectRoute(string src, string dst)
         {
-
+            if (src == dst) throw new ArgumentException();
         }
     }
 }
