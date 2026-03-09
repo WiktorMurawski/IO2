@@ -20,5 +20,10 @@ namespace IO2_TDD.UnitTests
         {
             Assert.Throws<ArgumentException>(() => sut.SelectRoute("A", "X"));
         }
+
+        [Fact]
+        public void SelectRoute_ExistingAndDifferentCities_ShouldPass()
+        {
+        }
     }
 }
