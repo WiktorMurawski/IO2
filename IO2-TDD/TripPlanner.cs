@@ -3,7 +3,7 @@
     public class RoutePricing
     {
         public double RatePerKm = 2.0;
-        public double CostLimit = 1000.0;
+        public double? CostLimit = null;
     }
 
     public class TripPlanner
@@ -41,7 +41,11 @@
 
         public double CalculateTripCost(int distance)
         {
-            throw new NotImplementedException();
+            if (distance < 0) throw new ArgumentException();
+
+            double cost = distance * Pricing.RatePerKm;
+
+            return cost;
         }
     }
 }
