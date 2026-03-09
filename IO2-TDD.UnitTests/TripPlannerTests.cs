@@ -12,7 +12,7 @@ namespace IO2_TDD.UnitTests
         [Fact]
         public void SelectRoute_SameCities_ShouldThrowExceptions()
         {
-            Assert.Throws<ArgumentException>(() => sut.SelectRoute("A", "B"));
+            Assert.Throws<ArgumentException>(() => sut.SelectRoute("A", "A"));
         }
     }
 }
