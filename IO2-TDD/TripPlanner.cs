@@ -43,13 +43,19 @@
             if (distance < 0) throw new ArgumentException();
 
             double cost = distance * _pricing.RatePerKm;
+            if(_pricing.CostLimit is not null)
+            {
+                cost = double.Min(cost, (double)_pricing.CostLimit);
+            }
 
             return cost;
         }
 
         public void SetLimit(double limit)
         {
+            if (limit < 0) throw new ArgumentException();
 
+            _pricing.CostLimit = limit;
         }
     }
 }
