@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IO2-TDD", "IO2-TDD\IO2-TDD.csproj", "{CE8BBFBE-4B5E-4C67-BF2B-5A92F98C1B36}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IO2-TDD.UnitTests", "IO2-TDD.UnitTests\IO2-TDD.UnitTests.csproj", "{B428F63A-5D61-4703-A3CE-26093A0FA54D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CE8BBFBE-4B5E-4C67-BF2B-5A92F98C1B36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE8BBFBE-4B5E-4C67-BF2B-5A92F98C1B36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE8BBFBE-4B5E-4C67-BF2B-5A92F98C1B36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE8BBFBE-4B5E-4C67-BF2B-5A92F98C1B36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B428F63A-5D61-4703-A3CE-26093A0FA54D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B428F63A-5D61-4703-A3CE-26093A0FA54D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B428F63A-5D61-4703-A3CE-26093A0FA54D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B428F63A-5D61-4703-A3CE-26093A0FA54D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3E40CAF4-8622-4439-9D49-4047DDFC916A}
+	EndGlobalSection
+EndGlobal
