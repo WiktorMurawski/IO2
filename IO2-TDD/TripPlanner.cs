@@ -26,7 +26,9 @@
             if (src == dst) throw new ArgumentException();
             if (!_cities.Contains(src) || !_cities.Contains(dst)) throw new ArgumentException();
 
-            throw new NotImplementedException();
+            if (!_dists.ContainsKey((src, dst)) && !_dists.ContainsKey((dst, src))) throw new ArgumentException();
+
+            return _dists.ContainsKey((src, dst)) ? _dists[(src, dst)] : _dists[(dst, src)];
         }
     }
 }
