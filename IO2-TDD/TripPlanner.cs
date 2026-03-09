@@ -4,6 +4,19 @@
     {
         public double RatePerKm = 2.0;
         public double? CostLimit = null;
+
+        public double GetPrice(int distance)
+        {
+            if (distance < 0) throw new ArgumentException();
+
+            double cost = distance * RatePerKm;
+            if (CostLimit is not null)
+            {
+                cost = double.Min(cost, (double)CostLimit);
+            }
+
+            return cost;
+        }
     }
 
     public class TripPlanner
@@ -28,7 +41,7 @@
             InitializeCities();
         }
 
-        public int PlanTrip(string src, string dst)
+        public int CalculateRouteDistance(string src, string dst)
         {
             if (src == dst) throw new ArgumentException();
             if (!_cities.Contains(src) || !_cities.Contains(dst)) throw new ArgumentException();
@@ -42,11 +55,7 @@
         {
             if (distance < 0) throw new ArgumentException();
 
-            double cost = distance * _pricing.RatePerKm;
-            if(_pricing.CostLimit is not null)
-            {
-                cost = double.Min(cost, (double)_pricing.CostLimit);
-            }
+            double cost = _pricing.GetPrice(distance);
 
             return cost;
         }

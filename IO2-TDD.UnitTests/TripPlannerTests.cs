@@ -13,34 +13,34 @@ namespace IO2_TDD.UnitTests
         }
 
         [Fact]
-        public void PlanTrip_SameCities_ShouldThrowException()
+        public void CalculateRouteDistance_SameCities_ShouldThrowException()
         {
-            Assert.Throws<ArgumentException>(() => sut.PlanTrip("A", "A"));
+            Assert.Throws<ArgumentException>(() => sut.CalculateRouteDistance("A", "A"));
         }
 
         [Fact]
-        public void PlanTrip_NonExistingCity_ShouldThrowException()
+        public void CalculateRouteDistance_NonExistingCity_ShouldThrowException()
         {
-            Assert.Throws<ArgumentException>(() => sut.PlanTrip("A", "X"));
+            Assert.Throws<ArgumentException>(() => sut.CalculateRouteDistance("A", "X"));
         }
 
         [Fact]
-        public void PlanTrip_ExistingAndDifferentCities_ShouldPass()
+        public void CalculateRouteDistance_ExistingAndDifferentCities_ShouldPass()
         {
         }
 
         [Fact]
-        public void PlanTrip_RouteFromAtoB_ShouldBeEqualToRouteFromBtoA()
+        public void CalculateRouteDistance_RouteFromAtoB_ShouldBeEqualToRouteFromBtoA()
         {
-            Assert.Equal(sut.PlanTrip("A", "B"), sut.PlanTrip("B", "A"));
+            Assert.Equal(sut.CalculateRouteDistance("A", "B"), sut.CalculateRouteDistance("B", "A"));
         }
 
         [Fact]
-        public void PlanTrip_RouteFromAtoB_ShouldBeEqual10()
+        public void CalculateRouteDistance_RouteFromAtoB_ShouldBeEqual10()
         {
             int expected = 10;
 
-            Assert.Equal(sut.PlanTrip("A", "B"), expected);
+            Assert.Equal(sut.CalculateRouteDistance("A", "B"), expected);
         }
 
         [Fact]
