@@ -41,5 +41,22 @@ namespace IO2_TDD.UnitTests
 
             Assert.Equal(sut.PlanTrip("A", "B"), expected);
         }
+
+        [Fact]
+        public void CalculateTripCost_NegativeDistance_ShouldThrowException()
+        {
+            int dist = -1;
+
+            Assert.Throws<ArgumentException>(() => sut.CalculateTripCost(dist));
+        }
+
+        [Fact]
+        public void CalculateTripCost_Distance10_ShouldBeEqual20()
+        {
+            int dist = 10;
+            double expectedCost = 20.0;
+
+            Assert.Equal(sut.CalculateTripCost(dist), expectedCost);
+        }
     }
 }

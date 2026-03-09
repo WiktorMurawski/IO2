@@ -1,9 +1,17 @@
 ﻿namespace IO2_TDD
 {
+    public class RoutePricing
+    {
+        public double RatePerKm = 2.0;
+        public double CostLimit = 1000.0;
+    }
+
     public class TripPlanner
     {
         private HashSet<string> _cities = new HashSet<string>();
         private Dictionary<(string, string), int> _dists = new Dictionary<(string,string), int>();
+
+        public RoutePricing Pricing = new RoutePricing();
 
         private void InitializeCities()
         {
@@ -29,6 +37,11 @@
             if (!_dists.ContainsKey((src, dst)) && !_dists.ContainsKey((dst, src))) throw new ArgumentException();
 
             return _dists.ContainsKey((src, dst)) ? _dists[(src, dst)] : _dists[(dst, src)];
+        }
+
+        public double CalculateTripCost(int distance)
+        {
+            throw new NotImplementedException();
         }
     }
 }
