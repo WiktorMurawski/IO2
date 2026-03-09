@@ -19,6 +19,7 @@
         public void SelectRoute(string src, string dst)
         {
             if (src == dst) throw new ArgumentException();
+            if (!_cities.Contains(src) || !_cities.Contains(dst)) throw new ArgumentException();
         }
     }
 }
